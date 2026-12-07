@@ -65,6 +65,8 @@
     background: var(--bar); color: var(--bar-text);
     display: flex; align-items: stretch; justify-content: space-between;
   }
+  a.brand { color: inherit; text-decoration: none; }
+  a.brand:hover .brand-name { opacity: .8; }
   .brand { display: flex; align-items: center; gap: 0.7rem; padding: 0 1.2rem; min-width: 0; }
   .brand svg { flex: 0 0 auto; }
   .brand-name { font-size: 1.35rem; font-weight: 400; letter-spacing: .01em; white-space: nowrap; }
@@ -326,11 +328,11 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">
+  <a class="brand" href="index.html" title="Back to question banks" aria-label="Back to question banks">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></svg>
     <span class="brand-name">HSHD1 B2 FFQ</span>
     <span class="brand-sub" id="brand-sub"></span>
-  </div>
+  </a>
   <div class="top-actions">
     <div class="menu-wrap" id="wrap-controls">
       <button type="button" class="top-btn" id="btn-controls" aria-haspopup="true">Controls
