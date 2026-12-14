@@ -9643,7 +9643,6 @@ window.__exam = { get B() { return B; }, store: function () { return store; } };
     return QUESTIONS.filter(function (q) {
       if (s.unit.indexOf('B:') === 0 && blockOf(q.unit) !== s.unit.slice(2)) return false;
       if (s.unit.indexOf('U:') === 0 && q.unit !== s.unit.slice(2)) return false;
-      if (!df[(q.difficulty || 'Easy').toLowerCase()]) return false;
       var h = store.history[q.id];
       if (s.unusedOnly && h) return false;
       if (s.missedOnly && !(h && h.c === false)) return false;
@@ -9675,7 +9674,6 @@ window.__exam = { get B() { return B; }, store: function () { return store; } };
       '<div class="ovMain"><h1 class="ovH">Build Your Practice Block</h1><div id="pkTop"></div>' +
       '<table class="ovT pk"><tbody>' +
       '<tr><th>Content</th><td><select id="pkUnit">' + opts + '</select></td></tr>' +
-      '<tr><th>Difficulty</th><td class="pkcb"><label><input type="checkbox" id="pkE"> Easy</label><label><input type="checkbox" id="pkM"> Medium</label><label><input type="checkbox" id="pkH"> Hard</label></td></tr>' +
       '<tr><th>Filter</th><td class="pkcb"><label><input type="checkbox" id="pkU"> Unanswered only</label><label><input type="checkbox" id="pkX"> Missed on last attempt only</label></td></tr>' +
       '<tr><th>Number of items</th><td><input type="number" id="pkN" min="1" max="' + Math.max(1, avail) + '" value="' + n + '"> <span id="pkHint"></span></td></tr>' +
       '<tr><th>Mode</th><td class="pkr"><label><input type="radio" name="pkMode" value="timed"> <b>Timed</b> — 90 seconds per item; answers shown at the end</label><label><input type="radio" name="pkMode" value="untimed"> <b>Untimed</b> — answers shown at the end</label><label><input type="radio" name="pkMode" value="tutor"> <b>Tutor</b> — untimed; show the answer after each item</label></td></tr>' +
@@ -9698,15 +9696,15 @@ window.__exam = { get B() { return B; }, store: function () { return store; } };
       var vb = el('button', { class: 'btn button-gray', type: 'button', text: 'View results' }); vb.onclick = function () { renderResults(); show('results'); }; d2.appendChild(vb);
       top.appendChild(d2);
     }
-    $('pkUnit').value = s.unit; $('pkE').checked = s.diff.easy; $('pkM').checked = s.diff.medium; $('pkH').checked = s.diff.hard; $('pkU').checked = !!s.unusedOnly; $('pkX').checked = !!s.missedOnly;
+    $('pkUnit').value = s.unit; $('pkU').checked = !!s.unusedOnly; $('pkX').checked = !!s.missedOnly;
     [].forEach.call(box.querySelectorAll('input[name=pkMode]'), function (r) { r.checked = r.value === s.mode; });
     function read() {
       var m = box.querySelector('input[name=pkMode]:checked');
-      return { unit: $('pkUnit').value, diff: { easy: $('pkE').checked, medium: $('pkM').checked, hard: $('pkH').checked }, unusedOnly: $('pkU').checked, missedOnly: $('pkX').checked, mode: m ? m.value : 'timed', count: parseInt($('pkN').value, 10) || 40 };
+      return { unit: $('pkUnit').value, unusedOnly: $('pkU').checked, missedOnly: $('pkX').checked, mode: m ? m.value : 'timed', count: parseInt($('pkN').value, 10) || 40 };
     }
     function hint() { var sel = read(), a = pool(sel).length, k = Math.max(1, Math.min(sel.count, a)); $('pkHint').textContent = a + ' item' + (a === 1 ? '' : 's') + ' match' + (a === 1 ? 'es' : '') + (sel.mode === 'timed' && a ? ' · ' + hm(k * SECS_PER_ITEM) + ' allotted' : ''); $('pkN').max = Math.max(1, a); $('ovNext').disabled = a === 0; $('ovNext').style.opacity = a === 0 ? '.4' : ''; }
     function refresh() { store.setup = read(); persist(); renderSetup(); }
-    ['pkUnit', 'pkE', 'pkM', 'pkH', 'pkU', 'pkX'].forEach(function (id) { $(id).onchange = refresh; });
+    ['pkUnit', 'pkU', 'pkX'].forEach(function (id) { $(id).onchange = refresh; });
     [].forEach.call(box.querySelectorAll('input[name=pkMode]'), function (r) { r.onchange = function () { store.setup = read(); persist(); hint(); }; });
     $('pkN').oninput = function () { store.setup = read(); persist(); hint(); };
     hint();
