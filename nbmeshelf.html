@@ -9258,7 +9258,7 @@ function renderItem(q) {
       }
       r.appendChild(anki);
     }
-    r.appendChild(el('div', { class: 'src', text: 'Source: ' + q.lecture + (q.unit ? ' · Subject: ' + q.unit : '') + (q.topic ? ' · Topic: ' + q.topic : '') }));
+    r.appendChild(el('div', { class: 'src', text: q.topic ? 'Topic: ' + q.topic : '' }));
     m.appendChild(r);
   }
   $('item').scrollTop = 0;
