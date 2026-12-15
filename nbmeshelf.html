@@ -9989,7 +9989,7 @@ window.__exam = { get B() { return B; }, store: function () { return store; } };
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.key.length !== 1 || !B || review || !$('exam').classList.contains('show')) return;
     if ($('modal').classList.contains('show') || $('overlay').classList.contains('show') || $('calculator').classList.contains('open')) return;
-    var t = e.target; if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text'))) return;
+    var t = e.target; if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'radio' && t.type !== 'checkbox'))) return;
     var i = 'ABCDEFGH'.indexOf(e.key.toUpperCase()); if (i < 0) return;
     var li = medley.querySelectorAll('.answerbox .options > li')[i]; if (!li || isLocked(cur())) return;
     e.preventDefault(); e.stopImmediatePropagation(); li.click(); syncSel();
@@ -9997,7 +9997,7 @@ window.__exam = { get B() { return B; }, store: function () { return store; } };
   /* keyboard: A-H answer, arrows move, +/- zoom and ] dark mode come from the exam engine; these add NBME-style Alt shortcuts */
   document.addEventListener('keydown', function (e) {
     if (!e.altKey || e.ctrlKey || e.metaKey || !B || !$('exam').classList.contains('show') || $('modal').classList.contains('show')) return;
-    var t = e.target; if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text'))) return;
+    var t = e.target; if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'radio' && t.type !== 'checkbox'))) return;
     var k = e.code, act = k === 'KeyN' ? 'next' : k === 'KeyP' ? 'prev' : k === 'KeyM' && !review ? 'mark' : k === 'KeyC' && !review ? 'calc' : k === 'KeyL' ? 'labsVal' : null;
     if (!act) return; e.preventDefault();
     if (act === 'mark') { var mb = $('markbox'); mb.checked = !mb.checked; mb.dispatchEvent(new Event('change', { bubbles: true })); } else clickLegacy(act);
